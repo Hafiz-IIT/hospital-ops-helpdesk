@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-import re
 
 
 EMERGENCY_PHRASES = (
@@ -35,8 +34,12 @@ class HelpRequest:
 
 
 def _normalize_message(message: str) -> str:
-    # Preserve apostrophes for contractions such as "can't breathe".
-    return " ".join(re.sub(r"[^\\w']+", " ", message.casefold()).split())
+    # Preserve apostrophes for contractions; normalize punctuation and spacing.
+    normalized = "".join(
+        character if character.isalnum() or character in {" ", "'"} else " "
+        for character in message.casefold()
+    )
+    return " ".join(normalized.split())
 
 
 def route(request: HelpRequest) -> dict:
