@@ -64,7 +64,7 @@ def route(request: HelpRequest) -> dict:
         }
 
     return {
-        "route": ROUTES[request.category],
+        "route": ROUTES[category],
         "status": "ROUTE",
         "message": "Administrative request routed for human handling.",
     }
