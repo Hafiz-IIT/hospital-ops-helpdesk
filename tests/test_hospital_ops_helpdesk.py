@@ -13,6 +13,14 @@ class HospitalHelpdeskTests(unittest.TestCase):
         result = route(HelpRequest("records", "need a copy"))
         self.assertEqual(result["status"], "ASK")
 
+    def test_emergency_detection_handles_case_punctuation_and_whitespace(self):
+        result = route(HelpRequest("appointment", "PATIENT can't   breathe!!!"))
+        self.assertEqual(result["status"], "ESCALATE")
+
+    def test_category_is_normalized(self):
+        result = route(HelpRequest(" Appointment ", "reschedule"))
+        self.assertEqual(result["route"], "scheduling")
+
     def test_emergency_language_escalates(self):
         result = route(HelpRequest("appointment", "patient is unconscious"))
         self.assertEqual(result["status"], "ESCALATE")
