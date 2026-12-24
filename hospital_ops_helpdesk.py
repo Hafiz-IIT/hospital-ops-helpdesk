@@ -62,22 +62,23 @@ def route(request: HelpRequest) -> dict:
             "message": "Describe the administrative request so it can be routed to a human team.",
         }
 
-    if request.category not in ROUTES:
+    category = request.category.strip().casefold()
+    if category not in ROUTES:
         return {
             "route": None,
             "status": "ASK",
             "message": "Select an administrative category: appointment, billing, records, or facilities.",
         }
 
-    if request.category in {"billing", "records"} and not request.patient_reference:
+    if category in {"billing", "records"} and not request.patient_reference:
         return {
-            "route": ROUTES[request.category],
+            "route": ROUTES[category],
             "status": "ASK",
             "message": "A patient/reference identifier is required for this administrative request.",
         }
 
     return {
-        "route": ROUTES[request.category],
+        "route": ROUTES[category],
         "status": "ROUTE",
         "message": "Administrative request routed for human handling.",
     }
