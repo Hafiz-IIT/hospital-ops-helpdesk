@@ -11,4 +11,4 @@ license={text="MIT"}
 authors=[{name="Syed Hafiz Ali"}]
 
 [tool.setuptools]
-py-modules=["hospital_ops_helpdesk"]
+py-modules=["hospital_ops_helpdesk", "admin_queue"]
