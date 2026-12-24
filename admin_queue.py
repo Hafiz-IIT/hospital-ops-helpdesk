@@ -39,7 +39,7 @@ class AdministrativeQueue:
 
         self._sequence += 1
         item = QueueItem(
-            self.PRIORITY.get(request.category, 10),
+            self.PRIORITY.get(request.category.strip().casefold(), 10),
             self._sequence,
             request,
             routing,

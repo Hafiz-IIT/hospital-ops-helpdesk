@@ -23,6 +23,12 @@ class AdministrativeQueueTests(unittest.TestCase):
         queue.submit(HelpRequest("records", "copy request", patient_reference="P1"))
         self.assertEqual(queue.pop_next().request.category, "records")
 
+    def test_whitespace_and_case_normalized_categories_keep_priority(self):
+        queue = AdministrativeQueue()
+        queue.submit(HelpRequest(" Appointment ", "reschedule"))
+        queue.submit(HelpRequest(" RECORDS ", "copy request", patient_reference="P1"))
+        self.assertEqual(queue.pop_next().request.category, " RECORDS ")
+
 
 if __name__ == "__main__":
     unittest.main()
